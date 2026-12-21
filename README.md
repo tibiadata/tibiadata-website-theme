@@ -116,6 +116,12 @@ white text on the primary header. The initial theme uses a light color scheme.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
 
+The theme also provides shared static files, including favicons and a web
+manifest. A site can replace any file by placing its own at the same path under
+its `static/` directory. The supplied manifest references Android icons at the
+domain root; a site hosted under a subpath should override `static/site.webmanifest`
+with icon URLs appropriate for its deployment.
+
 ## Languages
 
 Single-language sites need no additional configuration. The theme includes
