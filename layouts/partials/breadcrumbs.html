@@ -1,0 +1,18 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb breadcrumb-chevron p-3">
+    {{- range $index, $ancestor := .Ancestors.Reverse }}
+    <li class="breadcrumb-item">
+      <a href="{{ $ancestor.RelPermalink }}">
+        {{ if eq $index 0 }}
+        <i class="bi bi-house-door-fill" style="color: initial;"></i>
+        {{ else }}
+        {{ $ancestor.Title }}
+        {{ end }}
+      </a>
+    </li>
+    {{- end }}
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ .Title }}
+    </li>
+  </ol>
+</nav>

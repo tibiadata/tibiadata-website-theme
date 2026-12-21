@@ -1,0 +1,12 @@
+{{- with .Params.tags }}
+<div class="tags clearfix">
+
+	<i class="bi bi-tags"></i>
+	{{- range . }}
+	<a class="btn btn-link btn-sm" style="--bs-btn-padding-x: .1rem;" href="{{ "tags/" | relLangURL }}{{ . | urlize }}/"
+		rel="tag">
+		{{ . }}
+	</a>
+	{{- end }}
+</div>
+{{- end }}

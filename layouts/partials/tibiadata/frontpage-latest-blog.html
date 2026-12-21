@@ -1,0 +1,39 @@
+<!--
+    <div class="row row-cols-2">
+        {{ range first 6 (where .Site.RegularPages "Section" "blog") }}
+        <div class="col-8">
+            <a href="{{ .Permalink }}">
+                {{ .Title }}
+            </a>
+        </div>
+        <div class="col-4">
+            <p class="word-wrap fst-italic text-muted text-end">
+                {{ .Date.Format (.Site.Params.dateformat | default "January 02, 2006") }}
+            </p>
+        </div>
+        {{ end }}
+
+        <div class="col">
+            <a href="/{{ .Site.Language.Lang }}/blog/">
+                <p class="text-end">{{ T "read_more" }}</p>
+            </a>
+        </div>
+    </div>
+-->
+
+{{ range first 5 (where .Site.RegularPages "Section" "blog") }}
+<p>
+    <span class="word-wrap fst-italic text-muted">
+        {{ .Date.Format (.Site.Params.dateformat | default "January 02, 2006") }}
+    </span> -
+    <a href="{{ .Permalink }}">
+        {{ .Title }}
+    </a>
+</p>
+{{ end }}
+
+<p class="text-center">
+    <a href="/{{ .Site.Language.Lang }}/blog/">
+        {{ T "read_more" }}
+    </a>
+</p>

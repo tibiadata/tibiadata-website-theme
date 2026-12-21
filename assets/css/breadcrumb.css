@@ -1,0 +1,23 @@
+.breadcrumb-chevron {
+  gap: .5rem;
+}
+
+.breadcrumb-chevron .breadcrumb-item {
+  display: flex;
+  gap: inherit;
+  align-items: center;
+  padding-left: 0;
+  line-height: 1;
+}
+
+.breadcrumb-chevron .breadcrumb-item::before {
+  gap: inherit;
+  float: none;
+  width: 1px;
+  height: 1rem;
+  padding-left: 5px;
+}
+
+.breadcrumb-chevron a {
+  text-decoration: none;
+}

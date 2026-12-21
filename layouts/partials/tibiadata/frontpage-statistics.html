@@ -1,0 +1,17 @@
+<div class="px-4 py-5">
+    <h1 class="display-2 pb-2 border-bottom">Statistics</h1>
+    <div class="row row-cols-1 g-4 py-3">
+
+        {{ $data := index site.Data site.Language.Lang }}
+        {{ range $data.features.statistics }}
+        <div class="col d-flex align-items-start">
+            <i class="bi bi-{{ .icon }} text-body-secondary me-3" style="font-size: 2.4em;"></i>
+            <div>
+                <h2 class="mb-0 fs-3">{{ .name }}</h2>
+                <p class="mb-0">{{ .description | markdownify }}</p>
+            </div>
+        </div>
+        {{ end }}
+
+    </div>
+</div>

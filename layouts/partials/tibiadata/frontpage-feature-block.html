@@ -1,0 +1,35 @@
+<div class="p-0 px-4">
+    <h1 class="display-2 pb-2 border-bottom">Our API</h1>
+
+    <div class="row row-cols-1 row-cols-md-2 align-items-md-center g-5 py-3">
+        <div class="col d-flex flex-column align-items-start gap-2">
+            <h2 class="display-3">Integration with TibiaData API</h2>
+            <p class="lead">
+                We leverage the developer-friendly TibiaData API and its well-documented
+                endpoints for flexible integration. Seamlessly access Tibia information, enabling efficient development
+                of applications, websites, and tools tailored to your needs.
+            </p>
+            <p>
+                <a href="https://docs.tibiadata.com" class="icon-link" target="_blank">
+                    Go to TibiaData docs
+                    <i class="bi bi-box-arrow-up-right" style="height: auto;"></i>
+                </a>
+            </p>
+        </div>
+
+        <div class="col">
+            <div class="row row-cols-1 row-cols-sm-2 g-4">
+                {{ $data := index site.Data site.Language.Lang }}
+                {{ range $data.features.api }}
+                <div class="col d-flex flex-column gap-2">
+                    <div class="feature-icon-small d-inline-flex align-items-center fs-1">
+                        <i class="bi bi-{{ .icon }}" style="font-size: 1em;"></i>
+                    </div>
+                    <h3 class="display-6">{{ .name }}</h3>
+                    <p>{{ .description | markdownify }}</p>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</div>

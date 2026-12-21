@@ -1,0 +1,4 @@
+{{ with resources.Get "images/supported_fansite.png" | resources.Fingerprint "sha384" }}
+<img src="{{ .RelPermalink }}" alt="Tibia supported fansite icon" width="{{ .Width }}" height="{{ .Height }}"
+    integrity="{{ .Data.Integrity }}" />
+{{ end }}

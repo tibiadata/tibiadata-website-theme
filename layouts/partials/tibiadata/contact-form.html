@@ -1,0 +1,59 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        if (window.location.href.indexOf("contact-success") > -1) {
+            $("#contact-alert").removeClass("d-none");
+        }
+
+        $('#allow-contact').change(function () {
+            if ($(this).prop('checked')) {
+                $('#contact-submit').prop('disabled', false);
+            }
+            else {
+                $('#contact-submit').prop('disabled', true);
+            }
+        });
+    });
+</script>
+
+<div class="px-4 py-5 bg-light"><!-- <div class="pt-5 pb-2 bg-light"> -->
+    <div class="row justify-content-md-center">
+        <div class="col-12 col-lg-10 col-xl-8">
+            <div class="mb-3">
+                <h3 id="contact-success">How can we help you?</h3>
+            </div>
+            <div id="contact-alert" class="d-none alert alert-success" role="alert">
+                <strong>Thanks for your message!</strong><br />
+                We'll get back to you as soon as possible.
+            </div>
+            <form action="https://api.staticforms.xyz/submit" method="post">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="name" class="form-label">Your name</label>
+                        <input type="text" class="form-control" name="name" id="name" placeholder="">
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="email" class="form-label">Your email</label>
+                        <input type="text" class="form-control" name="email" id="email" placeholder="">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" name="message" id="message" rows="3"></textarea>
+                    </div>
+
+                    <div class="col-3">
+                        <input type="hidden" name="accessKey" value="5a9487c4-008a-4beb-8741-222c8cfdeacc">
+                        <input type="hidden" name="subject" value="[tibiadata.com] website contact">
+                        <input type="hidden" name="replyTo" value="@">
+                        <input type="hidden" name="redirectTo" value="{{ .Site.BaseURL }}#contact-success">
+                        <input type="text" name="honeypot" style="display: none;">
+                        <input type="submit" id="contact-submit" class="btn btn-outline-primary" value="Submit"
+                            disabled />
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

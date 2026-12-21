@@ -1,0 +1,19 @@
+{{- $taxo := "categories" -}}
+{{- with .Param $taxo -}}
+<div class="categories clearfix">
+
+	<i class="bi bi-bookmark"></i>
+
+	{{- range $index, $category := . }}
+	{{- $url := urls.Parse ($category | urlize) -}}
+	{{- $path := $url.Path -}}
+	{{- with $.Site.GetPage (printf "/%s/%s" $taxo $path) }}
+	{{- if gt $index 0 }}, {{ end -}}
+
+	<a class="btn btn-link btn-sm" style="--bs-btn-padding-x: .1rem;" href="{{ .RelPermalink }}" rel="category">
+		{{ .Title }}
+	</a>
+	{{- end }}
+	{{- end }}
+</div>
+{{- end }}

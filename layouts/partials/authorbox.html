@@ -1,0 +1,36 @@
+{{- if .Param "authorbox" }}
+<div class="authorbox clearfix">
+
+	{{- if and (not .Site.Author.avatar) (not .Site.Author.name) (not .Site.Author.bio) }}
+	<div class="alert alert-danger" role="alert">
+		<strong>WARNING:</strong> Authorbox is activated, but [Author] parameters are not specified.
+	</div>
+	{{- end }}
+
+	<div class="card mb-3" style="max-width: 540px;">
+		<div class="row g-0">
+
+			<div class="col-md-2">
+				{{- with .Site.Author.avatar }}
+				<figure class="authorbox__avatar">
+					<img alt="{{ $.Site.Author.name }} avatar" src="{{ $.Site.Author.avatar | relURL }}"
+						class="rounded float-start" height="90" width="90">
+				</figure>
+				{{- end }}
+			</div>
+
+			<div class="col-md-10">
+				<div class="card-body">
+					{{- with .Site.Author.name }}
+					<h5 class="card-title">{{ T "authorbox_name" (dict "Name" .) }}</h5>
+					{{- end }}
+					{{- with .Site.Author.bio }}
+					<p class="card-text">{{ . | markdownify }}</p>
+					{{- end }}
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+{{- end }}

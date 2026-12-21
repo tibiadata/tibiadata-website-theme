@@ -1,0 +1,42 @@
+<div class="px-4 py-5" id="featured-3">
+    <h2 class="pb-2 border-bottom">Våra tjänster</h2>
+    <div class="row g-4 py-5 row-cols1 row-cols-lg-2">
+
+        {{ range where .Site.Data.services "show.frontpage" true }}
+        <div class="col d-flex align-items-start mb-3">
+            <div class="icon-square d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3">
+                <i class="{{.icon}}"></i>
+            </div>
+            <div>
+                <h3 class="fs-2">{{.name}}</h3>
+                <p>{{.description}}</p>
+                <a href="/services/{{.url}}" class="icon-link">Läs mer om {{lower .name}} här <i
+                        class="bi-arrow-right"></i></a>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</div>
+
+<!--
+<div class="container">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {{ range where .Site.Data.services "show.frontpage" true }}
+        <div class="col pb-3 border-bottom">
+            <div class="card h-100" style="border: none;">
+                <div class="card-body h-100">
+                    <h4 class="card-title"><i class="{{.icon}}"></i> {{.name}}</h4>
+                    <p class="card-text">{{.description}}</p>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/services/{{.url}}" class="btn btn-outline-primary">Läs mer om {{lower .name}} här <i
+                                class="bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{end}}
+    </div>
+</div>
+-->

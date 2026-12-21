@@ -1,7 +1,10 @@
+{{ define "title" }}
+<!-- This will override the default value set in baseof.html; i.e., "{{.Site.Title}}" in the original example-->
+<h1 class="display-2 pb-2 border-bottom">
+  {{ .Title }} &ndash; {{ .Site.Title }}
+</h1>
+{{ end }}
+
 {{ define "main" }}
-  <article>
-    <h1>{{ .Title }}</h1>
-    {{ with .Date }}<p class="fg-secondary"><time datetime="{{ .Format "2006-01-02" }}">{{ . | time.Format ":date_long" }}</time></p>{{ end }}
-    {{ .Content }}
-  </article>
+{{ .Content }}
 {{ end }}

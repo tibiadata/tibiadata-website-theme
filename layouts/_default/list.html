@@ -1,13 +1,9 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
+<h1>Posts</h1>
+{{ range .Pages }}
+<article>
+  <h2>{{ .Title }}</h2>
   {{ .Content }}
-  <ul class="list-unstyled">
-    {{ range .Pages }}
-      <li class="mb-4">
-        <h2 class="h4"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-        {{ with .Date }}<time class="fg-secondary" datetime="{{ .Format "2006-01-02" }}">{{ . | time.Format ":date_long" }}</time>{{ end }}
-        {{ with .Summary }}<div>{{ . }}</div>{{ end }}
-      </li>
-    {{ end }}
-  </ul>
+</article>
+{{ end }}
 {{ end }}

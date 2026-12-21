@@ -1,0 +1,35 @@
+{{- if or (.Paginator.HasPrev) (.Paginator.HasNext) }}
+<div class="pagination">
+	{{- if .Paginator.HasPrev }}
+	<a class="pagination__item pagination__item--prev btn" href="{{ .Paginator.Prev.URL }}">«</a>
+	{{- end }}
+	<span class="pagination__item pagination__item--current">
+		{{- .Paginator.PageNumber }}/{{ .Paginator.TotalPages -}}
+	</span>
+	{{- if .Paginator.HasNext }}
+	<a class="pagination__item pagination__item--next btn" href="{{ .Paginator.Next.URL }}">»</a>
+	{{- end }}
+</div>
+{{- end }}
+
+{{- if or (.Paginator.HasPrev) (.Paginator.HasNext) }}
+<nav aria-label="Page navigation example">
+	<ul class="pagination justify-content-center">
+		{{- if .Paginator.HasPrev }}
+		<li class="page-item disabled">
+			<a class="page-link">Previous</a>
+		</li>
+		{{- end }}
+		<li class="page-item"><a class="page-link" href="#">1</a></li>
+		<li class="page-item"><a class="page-link" href="#">2</a></li>
+		<li class="page-item"><a class="page-link" href="#">3</a></li>
+		{{- if .Paginator.HasNext }}
+		<li class="page-item">
+			<a class="page-link" href="#">Next</a>
+		</li>
+		{{- end }}
+	</ul>
+</nav>
+{{- end }}
+
+{{ template "_internal/pagination.html" . }}

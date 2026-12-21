@@ -1,0 +1,15 @@
+<div class="p-0 py-5 text-center">
+    <h1 class="display-4 border-top pt-5">Follow us on social media</h1>
+
+    <div class="btn-group d-flex">
+        <div class="w-100">
+            {{- range .Site.Data.contact.social_media }}
+            <button class="btn btn-link" type="button" title="TibiaData on {{ .name }}">
+                <a href="{{ .url }}" target="_blank" title="TibiaData on {{ .name }}">
+                    <i class="bi-{{ .icon }} text-body-tertiary" style="font-size: 4em;"></i>
+                </a>
+            </button>
+            {{- end }}
+        </div>
+    </div>
+</div>

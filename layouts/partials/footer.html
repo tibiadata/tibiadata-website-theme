@@ -1,5 +1,83 @@
-<footer class="site-footer py-4">
-  <div class="container fg-secondary">
-    {{ with site.Copyright }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}
-  </div>
+<footer class="footer mt-auto pt-4 border-top">
+    <div class="container-xxl">
+        <!--
+        <div class="row row-cols-4">
+            <div class="col-8 col-lg-4 col-xl-6">Column</div>
+            <div class="col-4 col-lg-2 col-xl-2">Column</div>
+            <div class="col-6 col-lg-3 col-xl-2">Column</div>
+            <div class="col-6 col-lg-3 col-xl-2">Column</div>
+        </div>
+        -->
+
+        <!-- first footer section -->
+        <div class="row row-cols-4">
+            <div class="col-8 col-lg-4 col-xl-6 mb-3">
+                <h4 class="fw-light">About {{ .Site.Title }}</h4>
+                <p class="lead text-muted">
+                    {{ .Site.Params.description | safeHTML }}
+                </p>
+            </div>
+
+            <div class="col-4 col-lg-2 col-xl-2 mb-3">
+                {{ with resources.Get "images/supported_fansite.png" | resources.Fingerprint "sha384" }}
+                <img src="{{ .RelPermalink }}" alt="Tibia supported fansite icon" width="{{ .Width }}"
+                    height="{{ .Height }}" integrity="{{ .Data.Integrity }}" />
+                {{ end }}
+            </div>
+
+            <div class="col-6 col-lg-3 col-xl-2 mb-3">
+                <h4 class="fw-light">{{ .Site.Title }}</h4>
+                <ul class="nav flex-column">
+                    {{- range .Site.Menus.footer }}
+                    <li class="nav-item mb-2"><a href="{{ .URL }}" class="nav-link p-0 text-muted">{{ .Name }}</a></li>
+                    {{- end }}
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3 col-xl-2 mb-3">
+                <h4 class="fw-light">GitHub repos</h4>
+                <ul class="nav flex-column">
+                    {{ range (index .Site.Data.github.repos) }}
+                    <li class="nav-item mb-2">
+                        <a href="{{ .url }}" class="nav-link p-0 text-muted" target="_blank">
+                            {{ .name }}
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+        </div>
+        <!-- first footer section -->
+
+        <!-- second footer section -->
+        <div class="d-flex flex-column flex-sm-row justify-content-between pt-4 pb-2 border-top">
+            <p>© {{ .Site.Params.since }} - {{ now.Year }} {{ .Site.Title }}. All rights reserved.</p>
+            <ul class="list-unstyled d-flex">
+                {{- range .Site.Data.contact.social_media }}
+                <li class="ms-3">
+                    <a class="link-dark" href="{{ .url }}" target="_blank" title="TibiaData on {{ .name }}">
+                        <i class="bi-{{ .icon }} text-body-tertiary"></i>
+                    </a>
+                </li>
+                {{- end }}
+            </ul>
+        </div>
+        <div>
+            <p>
+                Tibia is a registered trademark of <a href="https://www.cipsoft.com/en/" style="text-decoration: none;"
+                    target="_blank">CipSoft GmbH</a>.
+                Tibia and all products related to Tibia are copyright by <a href="https://www.cipsoft.com/en/"
+                    style="text-decoration: none;" target="_blank">CipSoft GmbH</a>.
+            </p>
+        </div>
+        <!-- second footer section -->
+    </div>
+
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/twbs/bootstrap@5.3.2/site/static/docs/5.3/assets/js/color-modes.min.js"
+    crossorigin="anonymous"></script>

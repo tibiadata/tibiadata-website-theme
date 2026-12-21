@@ -1,27 +1,51 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale }}"{{ with site.Language.Direction }} dir="{{ . }}"{{ end }}>
+<html lang="en" class="h-100">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
-  {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
-  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
-  <link rel="icon" href="{{ "images/favicon-dark.svg" | relURL }}" type="image/svg+xml" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="{{ "images/favicon-light.svg" | relURL }}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-  <link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL }}">
-  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-  {{ $sassOptions := dict "transpiler" "dartsass" "targetPath" "css/main.css" "includePaths" (slice "node_modules/bootstrap/scss") "silenceDependencyDeprecations" true }}
-  {{ $sass := resources.Concat "scss/bundle.scss" (slice (resources.Get "scss/_variables.scss") (resources.Get "scss/main.scss")) }}
-  {{ $styles := $sass | css.Sass $sassOptions | css.PostCSS (dict "config" "assets/tibiadata-postcss/postcss.config.cjs") }}
-  {{ if hugo.IsProduction }}{{ $styles = $styles | minify | fingerprint }}{{ end }}
-  <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
+    {{- partial "head.html" . -}}
 </head>
-<body>
-  <a class="visually-hidden-focusable" href="#main-content">{{ i18n "tibiadataSkipToContent" | default "Skip to content" }}</a>
-  {{ partial "header.html" . }}
-  <main id="main-content" class="container py-4 md:py-5">
-    {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "footer.html" . }}
+
+<body class="d-flex flex-column h-100">
+    <header>
+        {{- partial "header.html" . -}}
+    </header>
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 pb-0">
+        <div class="container">
+
+            <!-- breadcrumbs -->
+            {{ partial "breadcrumbs.html" . }}
+
+            <!-- jumbotron -->
+            <!--
+            {{ partial "tibiadata/jumbotron.html" . }}
+            -->
+
+            <div class="row p-0">
+
+                <div class="col-md-7 col-lg-8">
+                    <div class="px-4">
+                        <h1 class="display-2 pb-2 border-bottom">{{ .Title }}</h1>
+
+                        <!-- content -->
+                        {{ block "main" . }}
+                        {{ end }}
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-5 col-lg-4">
+                    <!-- sidebar -->
+                    {{ partial "sidebar.html" . }}
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    {{- partial "footer.html" . -}}
+
 </body>
+
 </html>
