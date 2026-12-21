@@ -112,8 +112,10 @@ $body-color: #222222;
 ```
 
 These variables configure Bootstrap's primary theme tokens and the page
-colors at build time. The navbar uses a dark background with white text, as on
-the API documentation site. The initial theme uses a light color scheme.
+colors in both color modes. The theme follows the visitor's system color
+scheme by default; Bootstrap's `data-bs-theme="light"` and
+`data-bs-theme="dark"` attributes can force a mode. The navbar uses a dark
+background with white text, as on the API documentation site.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
 
