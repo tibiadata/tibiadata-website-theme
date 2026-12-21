@@ -59,6 +59,31 @@ main {
   text-decoration: none;
 }
 
+.site-theme-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+}
+
+.site-theme-control[hidden] {
+  display: none;
+}
+
+.site-theme-select {
+  padding: 0.4rem 0.65rem;
+  color: #fff;
+  font: inherit;
+  background-color: #212529;
+  border: 1px solid #adb5bd;
+  border-radius: 0.375rem;
+}
+
+.site-theme-select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .site-header a {
   color: #fff;
 }
