@@ -8,7 +8,7 @@ list, and content pages; it does not require Bootstrap's JavaScript.
 
 - Hugo 0.171.0 or newer.
 - Node.js 20.19 or newer and npm.
-- Go 1.23 or newer and Git for Hugo Modules.
+- Go 1.27 or newer and Git for Hugo Modules.
 
 The theme's lockfile pins Bootstrap, Dart Sass Embedded, PostCSS, its Bootstrap
 custom-property prefixer, and Autoprefixer. Hugo invokes those local tools
