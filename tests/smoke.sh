@@ -65,11 +65,19 @@ css="$PWD/public/css/main.css"
 test -s "$css"
 grep -q '\.container' "$css"
 grep -q '\.btn' "$css"
-grep -Fq -- '--bs-primary-bg: #123456' "$css"
+grep -Fq -- '--bs-primary-bg: light-dark(#123456, oklch(from #123456 0.54 min(c, 0.1) h))' "$css"
+grep -Fq -- '--bs-primary-fg: light-dark(#123456, color-mix(in srgb, #123456 45%, white))' "$css"
+grep -Fq -- '--bs-primary-fg-emphasis: light-dark(#123456, color-mix(in srgb, #123456 30%, white))' "$css"
+grep -Fq -- '--bs-primary-bg-subtle: light-dark(color-mix(in srgb, #123456 10%, white), color-mix(in srgb, #123456 35%, #20252a))' "$css"
+grep -Fq -- '--bs-primary-bg-muted: light-dark(color-mix(in srgb, #123456 20%, white), color-mix(in srgb, #123456 50%, #30353a))' "$css"
+grep -Fq -- '--bs-primary-border: light-dark(#123456, color-mix(in srgb, #123456 30%, white))' "$css"
+grep -Fq -- '--bs-primary-focus-ring: light-dark(color-mix(in srgb, #123456 50%, transparent), color-mix(in srgb, #123456 30%, white))' "$css"
+grep -Fq -- ':is(.theme-primary.btn-subtle, .theme-primary .btn-subtle)' "$css"
+grep -Fq -- '--bs-btn-active-bg: oklch(from var(--bs-theme-bg) calc(l * 0.95) c h)' "$css"
 grep -Fq -- '--bs-bg-body: light-dark(#f0eedd, color-mix(in srgb, #f0eedd 10%, black))' "$css"
 grep -Fq -- '--bs-fg-body: light-dark(#222222, color-mix(in srgb, #222222 10%, white))' "$css"
-grep -Fq -- '--bs-link-color: light-dark(#123456, color-mix(in srgb, #123456 25%, white))' "$css"
-grep -Fq -- '--bs-link-hover-color: light-dark(color-mix(in oklch, #123456 90%, black), color-mix(in srgb, #123456 15%, white))' "$css"
+grep -Fq -- '--bs-link-color: light-dark(#123456, color-mix(in srgb, #123456 45%, white))' "$css"
+grep -Fq -- '--bs-link-hover-color: light-dark(color-mix(in oklch, #123456 90%, black), color-mix(in srgb, #123456 30%, white))' "$css"
 grep -Fq -- '@media (prefers-color-scheme: dark)' "$css"
 grep -Fq -- '--bs-site-social-icon-filter: invert(1)' "$css"
 grep -Fq -- 'filter: var(--bs-site-social-icon-filter)' "$css"
@@ -144,7 +152,7 @@ grep -q '2. Januar 2026' public/de/news/erster-beitrag/index.html
 cp "$root/tests/site/hugo.yaml" hugo.yaml
 rm assets/scss/_variables.scss
 hugo --environment development
-grep -Fq -- '--bs-primary-bg: #285d78' "$css"
+grep -Fq -- '--bs-primary-bg: light-dark(#285d78, oklch(from #285d78 0.54 min(c, 0.1) h))' "$css"
 
 cp -R "$module_tree" "$tmp/local-theme"
 sed 's/#285d78/#345678/' "$tmp/local-theme/assets/scss/_variables.scss" > "$tmp/variables"
@@ -152,7 +160,7 @@ mv "$tmp/variables" "$tmp/local-theme/assets/scss/_variables.scss"
 go mod edit -replace="$module=$tmp/local-theme"
 hugo mod npm pack
 hugo --environment development
-grep -Fq -- '--bs-primary-bg: #345678' "$css"
+grep -Fq -- '--bs-primary-bg: light-dark(#345678, oklch(from #345678 0.54 min(c, 0.1) h))' "$css"
 
 sed 's/locale: en/locale: fr/' hugo.yaml > hugo.yaml.new
 mv hugo.yaml.new hugo.yaml

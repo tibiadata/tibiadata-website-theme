@@ -113,8 +113,8 @@ $body-color: #222222;
 
 These variables configure Bootstrap's primary theme tokens and the page
 colors in both color modes. The theme follows the visitor's system preference;
-shared link colors and social icons adapt automatically. The navbar uses a dark background with
-white text, as on the API documentation site.
+shared links, primary theme states, and social icons adapt automatically. The
+navbar uses a dark background with white text, as on the API documentation site.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
 
