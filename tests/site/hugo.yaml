@@ -1,7 +1,9 @@
 baseURL: https://example.org/subsite/
 locale: en
 title: Example TibiaData
-theme: tibiadata
+module:
+  imports:
+    - path: github.com/tibiadata/tibiadata-website-theme
 copyright: Example copyright
 
 menus:

@@ -3,21 +3,48 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(cd "$(mktemp -d)" && pwd -P)"
-trap 'rm -rf "$tmp"' EXIT
+cleanup() {
+  if [ -d "$tmp/go-mod-cache" ]; then
+    chmod -R u+w "$tmp/go-mod-cache"
+  fi
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
 
-cp -R "$root/tests/site/." "$tmp/"
-mkdir -p "$tmp/themes/tibiadata"
-cp -R "$root/assets" "$root/bin" "$root/layouts" "$root/i18n" "$root/hugo.yaml" "$root/theme.yaml" \
-  "$root/package.json" "$root/package-lock.json" "$root/postcss.config.cjs" \
-  "$tmp/themes/tibiadata/"
+module=github.com/tibiadata/tibiadata-website-theme
+version=v0.0.0-20260101000000-000000000001
+proxy="$tmp/proxy/$module/@v"
+module_tree="$tmp/staging/$module@$version"
+mkdir -p "$proxy" "$module_tree" "$tmp/site"
+cp -R "$root/assets" "$root/i18n" "$root/layouts" "$root/hugo.yaml" \
+  "$root/go.mod" "$root/package.json" "$module_tree/"
+cp "$root/go.mod" "$proxy/$version.mod"
+printf '{"Version":"%s","Time":"2026-01-01T00:00:00Z"}\n' "$version" > "$proxy/$version.info"
+(cd "$tmp/staging" && zip -qr "$proxy/$version.zip" "$module@$version")
+export GOPROXY="file://$tmp/proxy" GOSUMDB=off GOMODCACHE="$tmp/go-mod-cache"
 
-(cd "$tmp/themes/tibiadata" && npm ci --include=dev --ignore-scripts --no-audit --no-fund)
-export PATH="$tmp/themes/tibiadata/bin:$tmp/themes/tibiadata/node_modules/.bin:$PATH"
+cp -R "$root/tests/site/." "$tmp/site/"
+cd "$tmp/site"
+go mod init example.test/site
+go mod edit -require="$module@$version"
+go mod download "$module"
+test -s go.sum
+case "$(go list -m -f '{{.Dir}}' "$module")" in
+  "$GOMODCACHE"/*) ;;
+  *) echo "Theme was not loaded from the module cache" >&2; exit 1 ;;
+esac
+hugo mod npm pack
+npm install --include=dev --no-audit --no-fund
+test -s package-lock.json
+npm ci --include=dev --no-audit --no-fund
+chmod +x node_modules/sass-embedded/dist/bin/sass.js
+ln -sf ../sass-embedded/dist/bin/sass.js node_modules/.bin/sass
+export PATH="$PWD/node_modules/.bin:$PATH"
 sass --embedded --version
+printf 'module.exports = { plugins: [] };\n' > postcss.config.cjs
 
-cd "$tmp"
 hugo --environment development
-css="$tmp/public/css/main.css"
+css="$PWD/public/css/main.css"
 test -s "$css"
 grep -q '\.container' "$css"
 grep -q '\.btn' "$css"
@@ -41,37 +68,31 @@ grep -q 'integrity="sha256-' public/index.html
 grep -Eq 'href="/subsite/css/main\.min\.[[:xdigit:]]+\.css"' public/index.html
 find public/css -name 'main.min.*.css' -type f | grep -q .
 
-mkdir -p "$tmp/multilingual/themes"
-cp -R "$root/tests/site/." "$tmp/multilingual/"
-cp -R "$root/tests/multilingual/." "$tmp/multilingual/"
-cp -R "$tmp/themes/tibiadata" "$tmp/multilingual/themes/"
-(
-  cd "$tmp/multilingual"
-  export PATH="$PWD/themes/tibiadata/bin:$PWD/themes/tibiadata/node_modules/.bin:$PATH"
-  hugo --environment development
-  grep -q '<html lang="de-DE" dir="ltr">' public/de/news/erster-beitrag/index.html
-  grep -q '>Zum Inhalt springen</a>' public/de/news/erster-beitrag/index.html
-  grep -q 'aria-label="Seitennavigation"' public/de/news/erster-beitrag/index.html
-  grep -q 'aria-label="Sprachen"' public/de/news/erster-beitrag/index.html
-  grep -q 'href="/subsite/de/">Example TibiaData</a>' public/de/news/erster-beitrag/index.html
-  grep -q 'href="/subsite/de/news/">Nachrichten</a>' public/de/news/erster-beitrag/index.html
-  grep -q 'href="/subsite/de/news/erster-beitrag/" hreflang="de-DE" lang="de-DE">Deutsch</a>' public/news/first-post/index.html
-  grep -q 'href="/subsite/news/first-post/" hreflang="en-US" lang="en-US">English</a>' public/de/news/erster-beitrag/index.html
-  grep -q '2. Januar 2026' public/de/news/erster-beitrag/index.html
-  ! grep -q 'aria-label="Languages"' public/news/english-only/index.html
-)
+cp -R "$root/tests/multilingual/." "$PWD/"
+hugo --environment development
+grep -q '<html lang="de-DE" dir="ltr">' public/de/news/erster-beitrag/index.html
+grep -q '>Zum Inhalt springen</a>' public/de/news/erster-beitrag/index.html
+grep -q 'aria-label="Seitennavigation"' public/de/news/erster-beitrag/index.html
+grep -q 'aria-label="Sprachen"' public/de/news/erster-beitrag/index.html
+grep -q 'href="/subsite/de/">Example TibiaData</a>' public/de/news/erster-beitrag/index.html
+grep -q 'href="/subsite/de/news/">Nachrichten</a>' public/de/news/erster-beitrag/index.html
+grep -q 'href="/subsite/de/news/erster-beitrag/" hreflang="de-DE" lang="de-DE">Deutsch</a>' public/news/first-post/index.html
+grep -q 'href="/subsite/news/first-post/" hreflang="en-US" lang="en-US">English</a>' public/de/news/erster-beitrag/index.html
+grep -q '2. Januar 2026' public/de/news/erster-beitrag/index.html
+! grep -q 'aria-label="Languages"' public/news/english-only/index.html
 
+cp "$root/tests/site/hugo.yaml" hugo.yaml
 rm assets/scss/_variables.scss
 hugo --environment development
 grep -Fq -- '--bs-primary-bg: #285d78' "$css"
 
-mv themes/tibiadata themes/branded
-sed 's/theme: tibiadata/theme: branded/' hugo.yaml > hugo.yaml.new
-mv hugo.yaml.new hugo.yaml
-printf '\nparams:\n  tibiadata:\n    themeDir: themes/branded\n' >> hugo.yaml
-export PATH="$tmp/themes/branded/bin:$tmp/themes/branded/node_modules/.bin:$PATH"
+cp -R "$module_tree" "$tmp/local-theme"
+sed 's/#285d78/#345678/' "$tmp/local-theme/assets/scss/_variables.scss" > "$tmp/variables"
+mv "$tmp/variables" "$tmp/local-theme/assets/scss/_variables.scss"
+go mod edit -replace="$module=$tmp/local-theme"
+hugo mod npm pack
 hugo --environment development
-grep -Fq -- '--bs-primary-bg: #285d78' "$css"
+grep -Fq -- '--bs-primary-bg: #345678' "$css"
 
 sed 's/locale: en/locale: fr/' hugo.yaml > hugo.yaml.new
 mv hugo.yaml.new hugo.yaml
@@ -81,4 +102,4 @@ grep -q '<html lang="fr">' public/index.html
 grep -q '>Skip to content</a>' public/index.html
 grep -q 'aria-label="Main navigation"' public/index.html
 ! grep -q 'aria-label="Languages"' public/index.html
-printf 'Theme smoke test passed.\n'
+printf 'Theme module smoke test passed.\n'

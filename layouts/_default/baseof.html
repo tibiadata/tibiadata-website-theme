@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
-  {{ $themeDir := site.Params.tibiadata.themeDir | default "themes/tibiadata" }}
-  {{ $sassOptions := dict "transpiler" "dartsass" "targetPath" "css/main.css" "includePaths" (slice "assets" (path.Join $themeDir "assets") (path.Join $themeDir "node_modules/bootstrap/scss")) "silenceDependencyDeprecations" true }}
-  {{ $styles := resources.Get "scss/main.scss" | css.Sass $sassOptions | css.PostCSS (dict "config" $themeDir) }}
+  {{ $sassOptions := dict "transpiler" "dartsass" "targetPath" "css/main.css" "includePaths" (slice "node_modules/bootstrap/scss") "silenceDependencyDeprecations" true }}
+  {{ $sass := resources.Concat "scss/bundle.scss" (slice (resources.Get "scss/_variables.scss") (resources.Get "scss/main.scss")) }}
+  {{ $styles := $sass | css.Sass $sassOptions | css.PostCSS (dict "config" "assets/tibiadata-postcss/postcss.config.cjs") }}
   {{ if hugo.IsProduction }}{{ $styles = $styles | minify | fingerprint }}{{ end }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
 </head>
