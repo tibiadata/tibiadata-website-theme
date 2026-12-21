@@ -26,19 +26,31 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const themeControl = document.getElementById('site-theme-control');
-    const themeSelect = document.getElementById('site-theme');
-    if (!themeControl || !themeSelect) {
+    const themeCurrent = document.getElementById('site-theme-current');
+    if (!themeControl || !themeCurrent) {
       return;
     }
 
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const effectiveTheme = () => selectedTheme === 'auto'
+      ? (systemTheme.matches ? 'dark' : 'light')
+      : selectedTheme;
+
     const updateControl = () => {
-      themeSelect.value = selectedTheme;
-      themeControl.setAttribute('data-theme', selectedTheme);
+      const theme = effectiveTheme();
+      themeControl.setAttribute('data-theme', theme);
+      themeCurrent.textContent = themeControl.getAttribute(`data-label-${theme}`);
+      themeControl.title = `${themeControl.getAttribute('data-label')}: ${themeCurrent.textContent}`;
     };
 
     updateControl();
-    themeSelect.addEventListener('change', () => {
-      selectedTheme = themeSelect.value;
+    systemTheme.addEventListener('change', () => {
+      if (selectedTheme === 'auto') {
+        updateControl();
+      }
+    });
+    themeControl.addEventListener('click', () => {
+      selectedTheme = effectiveTheme() === 'dark' ? 'light' : 'dark';
       applyTheme(selectedTheme);
       updateControl();
 

@@ -112,9 +112,9 @@ $body-color: #222222;
 ```
 
 These variables configure Bootstrap's primary theme tokens and the page
-colors in both color modes. The navbar's icon-based color-theme selector follows the visitor's
-system preference by default and lets them choose light or dark mode; their
-choice is saved in browser storage. Shared link colors and social icons adapt
+colors in both color modes. The navbar's color-theme icon toggles Light and Dark.
+The theme follows the visitor's system preference until they use the toggle;
+their choice is saved in browser storage. Shared link colors and social icons adapt
 to the effective color mode. The navbar uses a dark background with
 white text, as on the API documentation site.
 Sites overriding the header can include the shared control with
