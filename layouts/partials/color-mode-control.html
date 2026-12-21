@@ -1,0 +1,14 @@
+<div class="site-theme-control" id="site-theme-control" data-theme="auto" hidden>
+  <label class="visually-hidden" for="site-theme">{{ i18n "tibiadataColorTheme" | default "Color theme" }}</label>
+  {{ range (slice (dict "theme" "auto" "icon" "circle-half") (dict "theme" "light" "icon" "sun-fill") (dict "theme" "dark" "icon" "moon-stars-fill")) }}
+    {{ $icon := resources.FromString (printf "icons/theme/%s.svg" .icon) (readFile (printf "node_modules/bootstrap-icons/icons/%s.svg" .icon)) }}
+    <img class="site-theme-icon" data-theme="{{ .theme }}" src="{{ $icon.RelPermalink }}" width="20" height="20" alt="" aria-hidden="true">
+  {{ end }}
+  <select class="site-theme-select" id="site-theme">
+    <option value="auto">{{ i18n "tibiadataColorThemeAuto" | default "System" }}</option>
+    <option value="light">{{ i18n "tibiadataColorThemeLight" | default "Light" }}</option>
+    <option value="dark">{{ i18n "tibiadataColorThemeDark" | default "Dark" }}</option>
+  </select>
+</div>
+{{ $license := resources.FromString "licenses/bootstrap-icons.txt" (readFile "node_modules/bootstrap-icons/LICENSE") }}
+<!-- Bootstrap Icons license: {{ $license.RelPermalink }} -->

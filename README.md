@@ -112,10 +112,13 @@ $body-color: #222222;
 ```
 
 These variables configure Bootstrap's primary theme tokens and the page
-colors in both color modes. The color-theme selector follows the visitor's
+colors in both color modes. The navbar's icon-based color-theme selector follows the visitor's
 system preference by default and lets them choose light or dark mode; their
-choice is saved in browser storage. The navbar uses a dark background with
+choice is saved in browser storage. Shared link colors and social icons adapt
+to the effective color mode. The navbar uses a dark background with
 white text, as on the API documentation site.
+Sites overriding the header can include the shared control with
+`{{ partial "color-mode-control.html" . }}` inside their navbar.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
 

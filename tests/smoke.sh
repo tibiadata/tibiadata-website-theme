@@ -48,6 +48,9 @@ hugo --environment development
 for icon in github twitter-x facebook discord; do
   cmp "node_modules/bootstrap-icons/icons/$icon.svg" "public/icons/social/$icon.svg"
 done
+for icon in circle-half sun-fill moon-stars-fill; do
+  cmp "node_modules/bootstrap-icons/icons/$icon.svg" "public/icons/theme/$icon.svg"
+done
 cmp node_modules/bootstrap-icons/LICENSE public/licenses/bootstrap-icons.txt
 while IFS= read -r -d '' file; do
   cmp "$file" "public/${file#"$root/static/"}"
@@ -68,6 +71,11 @@ grep -q '\.btn' "$css"
 grep -Fq -- '--bs-primary-bg: #123456' "$css"
 grep -Fq -- '--bs-bg-body: light-dark(#f0eedd, color-mix(in srgb, #f0eedd 10%, black))' "$css"
 grep -Fq -- '--bs-fg-body: light-dark(#222222, color-mix(in srgb, #222222 10%, white))' "$css"
+grep -Fq -- '--bs-link-color: light-dark(#123456, color-mix(in srgb, #123456 25%, white))' "$css"
+grep -Fq -- '--bs-link-hover-color: light-dark(color-mix(in oklch, #123456 90%, black), color-mix(in srgb, #123456 15%, white))' "$css"
+grep -Fq -- ':root:not([data-bs-theme=light])' "$css"
+grep -Fq -- ':root[data-bs-theme=dark]' "$css"
+grep -Fq -- 'filter: var(--bs-site-social-icon-filter)' "$css"
 grep -Fq -- 'color-scheme: light dark' "$css"
 ! grep -Fq -- 'color-scheme: light;' "$css"
 grep -Fq '<script src="/subsite/js/color-mode.js"></script>' public/index.html
@@ -81,6 +89,7 @@ grep -q 'href="/subsite/news/"' public/index.html
 grep -q 'An example article' public/news/first-post/index.html
 grep -q '>Skip to content</a>' public/index.html
 grep -q 'aria-label="Main navigation"' public/index.html
+grep -q '<label class="visually-hidden" for="site-theme">Color theme</label>' public/index.html
 grep -q 'aria-controls="site-navigation"' public/index.html
 grep -q 'src="/subsite/js/navigation.js"' public/index.html
 grep -q 'src="/subsite/images/favicon-light-32x32.png"' public/index.html
@@ -122,7 +131,7 @@ hugo --environment development
 grep -q '<html lang="de-DE" dir="ltr">' public/de/news/erster-beitrag/index.html
 grep -q '>Zum Inhalt springen</a>' public/de/news/erster-beitrag/index.html
 grep -q 'aria-label="Seitennavigation"' public/de/news/erster-beitrag/index.html
-grep -q '<label for="site-theme">Farbschema</label>' public/de/news/erster-beitrag/index.html
+grep -q '<label class="visually-hidden" for="site-theme">Farbschema</label>' public/de/news/erster-beitrag/index.html
 grep -q '<option value="dark">Dunkel</option>' public/de/news/erster-beitrag/index.html
 grep -q 'aria-label="Sprachen"' public/de/news/erster-beitrag/index.html
 grep -q '>Navigation umschalten</span>' public/de/news/erster-beitrag/index.html
@@ -156,7 +165,7 @@ printf '\ndefaultContentLanguage: fr\n' >> hugo.yaml
 hugo --environment development
 grep -q '<html lang="fr">' public/index.html
 grep -q '>Skip to content</a>' public/index.html
-grep -q '<label for="site-theme">Color theme</label>' public/index.html
+grep -q '<label class="visually-hidden" for="site-theme">Color theme</label>' public/index.html
 grep -q '<option value="dark">Dark</option>' public/index.html
 grep -q 'aria-label="Main navigation"' public/index.html
 ! grep -q 'aria-label="Languages"' public/index.html

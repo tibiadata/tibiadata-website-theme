@@ -31,10 +31,16 @@
       return;
     }
 
-    themeSelect.value = selectedTheme;
+    const updateControl = () => {
+      themeSelect.value = selectedTheme;
+      themeControl.setAttribute('data-theme', selectedTheme);
+    };
+
+    updateControl();
     themeSelect.addEventListener('change', () => {
       selectedTheme = themeSelect.value;
       applyTheme(selectedTheme);
+      updateControl();
 
       try {
         window.localStorage.setItem(storageKey, selectedTheme);

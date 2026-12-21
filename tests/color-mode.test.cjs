@@ -10,7 +10,11 @@ test('restores a saved theme before rendering and persists selection changes', (
   const documentListeners = {};
   const selectListeners = {};
   const stored = { theme: 'dark' };
-  const themeControl = { hidden: true };
+  const controlAttributes = {};
+  const themeControl = {
+    hidden: true,
+    setAttribute: (name, value) => { controlAttributes[name] = value; },
+  };
   const themeSelect = {
     value: '',
     addEventListener: (name, callback) => { selectListeners[name] = callback; },
@@ -38,16 +42,19 @@ test('restores a saved theme before rendering and persists selection changes', (
   documentListeners.DOMContentLoaded();
   assert.equal(themeControl.hidden, false);
   assert.equal(themeSelect.value, 'dark');
+  assert.equal(controlAttributes['data-theme'], 'dark');
 
   themeSelect.value = 'auto';
   selectListeners.change();
   assert.equal(rootAttributes['data-bs-theme'], undefined);
   assert.equal(stored.theme, 'auto');
+  assert.equal(controlAttributes['data-theme'], 'auto');
 
   themeSelect.value = 'light';
   selectListeners.change();
   assert.equal(rootAttributes['data-bs-theme'], 'light');
   assert.equal(stored.theme, 'light');
+  assert.equal(controlAttributes['data-theme'], 'light');
 });
 
 test('defaults to system mode when no valid theme is saved', () => {
