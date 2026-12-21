@@ -26,19 +26,7 @@ hugo mod init example.org/my-site
 
 Replace `example.org/my-site` with your own module path.
 
-The theme repository is private. Configure Git credentials with read access to
-it, and tell Go not to send its module path to the public proxy or checksum
-database:
-
-```sh
-export GOPRIVATE=github.com/tibiadata/tibiadata-website-theme
-```
-
-For example, authenticated GitHub CLI users can run `gh auth setup-git` to
-configure Git's credential helper. CI needs its own credential with read access
-to the theme repository; the default token for a different repository may not
-have that access. Set `GOPRIVATE` and configure Git authentication in both
-local and CI environments before downloading the module.
+The theme is public and does not require GitHub credentials or `GOPRIVATE`.
 
 In the site's `hugo.yaml`, configure the theme and navigation:
 
@@ -72,8 +60,7 @@ site's npm lockfile pins its complete Node dependency tree. If the site also
 declares Node dependencies, keep their versions compatible with the theme's
 declared versions; Hugo gives the site's dependencies precedence.
 
-For a fresh checkout, including CI, configure `GOPRIVATE` and Git authentication
-as above, then install from those lockfiles and build:
+For a fresh checkout, including CI, install from those lockfiles and build:
 
 ```sh
 go mod download
