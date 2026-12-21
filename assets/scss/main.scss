@@ -1,14 +1,15 @@
 @use "bootstrap" with (
   $theme-colors: (
     "primary": (
-      "base": $primary,
-      "fg": $primary,
-      "fg-emphasis": $primary,
-      "bg": $primary,
-      "bg-subtle": color-mix(in srgb, #{$primary} 10%, white),
-      "bg-muted": color-mix(in srgb, #{$primary} 20%, white),
-      "border": $primary,
-      "focus-ring": color-mix(in srgb, #{$primary} 50%, transparent),
+      // Keep dark primary fills distinct from the page while retaining white-text contrast.
+      "base": light-dark(#{$primary}, oklch(from #{$primary} 0.54 #{"min(c, 0.1)"} h)),
+      "fg": light-dark(#{$primary}, color-mix(in srgb, #{$primary} 45%, white)),
+      "fg-emphasis": light-dark(#{$primary}, color-mix(in srgb, #{$primary} 30%, white)),
+      "bg": light-dark(#{$primary}, oklch(from #{$primary} 0.54 #{"min(c, 0.1)"} h)),
+      "bg-subtle": light-dark(color-mix(in srgb, #{$primary} 10%, white), color-mix(in srgb, #{$primary} 35%, #20252a)),
+      "bg-muted": light-dark(color-mix(in srgb, #{$primary} 20%, white), color-mix(in srgb, #{$primary} 50%, #30353a)),
+      "border": light-dark(#{$primary}, color-mix(in srgb, #{$primary} 30%, white)),
+      "focus-ring": light-dark(color-mix(in srgb, #{$primary} 50%, transparent), color-mix(in srgb, #{$primary} 30%, white)),
       "contrast": white
     )
   )
@@ -17,14 +18,26 @@
 :root {
   --bs-bg-body: light-dark(#{$body-bg}, color-mix(in srgb, #{$body-bg} 10%, black));
   --bs-fg-body: light-dark(#{$body-color}, color-mix(in srgb, #{$body-color} 10%, white));
-  --bs-link-color: light-dark(#{$primary}, color-mix(in srgb, #{$primary} 25%, white));
-  --bs-link-hover-color: light-dark(color-mix(in oklch, #{$primary} 90%, black), color-mix(in srgb, #{$primary} 15%, white));
+  --bs-link-color: light-dark(#{$primary}, color-mix(in srgb, #{$primary} 45%, white));
+  --bs-link-hover-color: light-dark(color-mix(in oklch, #{$primary} 90%, black), color-mix(in srgb, #{$primary} 30%, white));
   --site-social-icon-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --site-social-icon-filter: invert(1);
+  }
+
+  :is(.theme-primary.btn-subtle, .theme-primary .btn-subtle) {
+    --bs-btn-border-color: var(--bs-theme-border);
+    --bs-btn-hover-border-color: var(--bs-theme-border);
+    --bs-btn-active-border-color: var(--bs-theme-border);
+  }
+
+  :is(.theme-primary.btn-solid, .theme-primary.btn-outline, .theme-primary .btn-solid, .theme-primary .btn-outline) {
+    --bs-btn-active-bg: oklch(from var(--bs-theme-bg) calc(l * 0.95) c h);
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+    --bs-btn-active-color: var(--bs-theme-contrast);
   }
 }
 
