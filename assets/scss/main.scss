@@ -131,12 +131,7 @@ main {
 
 @media (min-width: 992px) {
   .site-navigation {
-    order: 1;
     margin-left: auto;
-  }
-
-  .site-theme-control {
-    order: 2;
   }
 }
 
@@ -167,12 +162,9 @@ main {
 }
 
 @media (max-width: 991.98px) {
-  .site-theme-control {
-    margin-left: auto;
-  }
-
   .site-nav-toggle:not([hidden]) {
     display: block;
+    margin-left: auto;
   }
 
   .site-navigation {
@@ -183,6 +175,10 @@ main {
 
   .site-navigation[hidden] {
     display: none;
+  }
+
+  .site-navigation:not([hidden]) + .site-theme-control {
+    margin-left: auto;
   }
 }
 

@@ -92,6 +92,7 @@ grep -q 'aria-label="Main navigation"' public/index.html
 grep -q 'data-label="Color theme"' public/index.html
 grep -q 'data-label-light="Light"' public/index.html
 grep -q 'data-label-dark="Dark"' public/index.html
+node -e 'const html = require("node:fs").readFileSync("public/index.html", "utf8"); const nav = html.indexOf("id=\"site-navigation\""); const control = html.indexOf("id=\"site-theme-control\""); if (nav < 0 || control < nav) process.exit(1);'
 grep -q 'aria-controls="site-navigation"' public/index.html
 grep -q 'src="/subsite/js/navigation.js"' public/index.html
 grep -q 'src="/subsite/images/favicon-light-32x32.png"' public/index.html

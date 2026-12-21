@@ -118,7 +118,8 @@ their choice is saved in browser storage. Shared link colors and social icons ad
 to the effective color mode. The navbar uses a dark background with
 white text, as on the API documentation site.
 Sites overriding the header can include the shared control with
-`{{ partial "color-mode-control.html" . }}` inside their navbar.
+`{{ partial "color-mode-control.html" . }}` after the navigation links inside
+their navbar, so keyboard focus follows the visual order.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
 
