@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+  <link rel="icon" href="{{ "images/favicon-dark.svg" | relURL }}" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="{{ "images/favicon-light.svg" | relURL }}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
   {{ $sassOptions := dict "transpiler" "dartsass" "targetPath" "css/main.css" "includePaths" (slice "node_modules/bootstrap/scss") "silenceDependencyDeprecations" true }}
   {{ $sass := resources.Concat "scss/bundle.scss" (slice (resources.Get "scss/_variables.scss") (resources.Get "scss/main.scss")) }}
   {{ $styles := $sass | css.Sass $sassOptions | css.PostCSS (dict "config" "assets/tibiadata-postcss/postcss.config.cjs") }}

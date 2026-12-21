@@ -16,7 +16,7 @@ version=v0.0.0-20260101000000-000000000001
 proxy="$tmp/proxy/$module/@v"
 module_tree="$tmp/staging/$module@$version"
 mkdir -p "$proxy" "$module_tree" "$tmp/site"
-cp -R "$root/assets" "$root/i18n" "$root/layouts" "$root/hugo.yaml" \
+cp -R "$root/assets" "$root/i18n" "$root/layouts" "$root/static" "$root/hugo.yaml" \
   "$root/go.mod" "$root/package.json" "$module_tree/"
 cp "$root/go.mod" "$proxy/$version.mod"
 printf '{"Version":"%s","Time":"2026-01-01T00:00:00Z"}\n' "$version" > "$proxy/$version.info"
@@ -44,6 +44,18 @@ sass --embedded --version
 printf 'module.exports = { plugins: [] };\n' > postcss.config.cjs
 
 hugo --environment development
+while IFS= read -r -d '' file; do
+  cmp "$file" "public/${file#"$root/static/"}"
+done < <(find "$root/static" -type f -print0)
+grep -Fq 'href="/subsite/favicon.ico"' public/index.html
+grep -Fq 'href="/subsite/images/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)"' public/index.html
+grep -Fq 'href="/subsite/images/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)"' public/index.html
+grep -Fq 'href="/subsite/images/apple-touch-icon.png"' public/index.html
+grep -Fq 'href="/subsite/site.webmanifest"' public/index.html
+mkdir -p static/images
+cp "$root/static/images/favicon-light.svg" static/images/favicon-dark.svg
+hugo --environment development
+cmp static/images/favicon-dark.svg public/images/favicon-dark.svg
 css="$PWD/public/css/main.css"
 test -s "$css"
 grep -q '\.container' "$css"
