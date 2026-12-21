@@ -15,9 +15,8 @@
 );
 
 :root {
-  color-scheme: light;
-  --bs-bg-body: #{$body-bg};
-  --bs-fg-body: #{$body-color};
+  --bs-bg-body: light-dark(#{$body-bg}, color-mix(in srgb, #{$body-bg} 10%, black));
+  --bs-fg-body: light-dark(#{$body-color}, color-mix(in srgb, #{$body-color} 10%, white));
 }
 
 body {
