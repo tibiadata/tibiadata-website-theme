@@ -1,15 +1,14 @@
-@use "scss/variables" as theme;
 @use "bootstrap" with (
   $theme-colors: (
     "primary": (
-      "base": theme.$primary,
-      "fg": theme.$primary,
-      "fg-emphasis": theme.$primary,
-      "bg": theme.$primary,
-      "bg-subtle": color-mix(in srgb, #{theme.$primary} 10%, white),
-      "bg-muted": color-mix(in srgb, #{theme.$primary} 20%, white),
-      "border": theme.$primary,
-      "focus-ring": color-mix(in srgb, #{theme.$primary} 50%, transparent),
+      "base": $primary,
+      "fg": $primary,
+      "fg-emphasis": $primary,
+      "bg": $primary,
+      "bg-subtle": color-mix(in srgb, #{$primary} 10%, white),
+      "bg-muted": color-mix(in srgb, #{$primary} 20%, white),
+      "border": $primary,
+      "focus-ring": color-mix(in srgb, #{$primary} 50%, transparent),
       "contrast": white
     )
   )
@@ -17,8 +16,8 @@
 
 :root {
   color-scheme: light;
-  --bs-bg-body: #{theme.$body-bg};
-  --bs-fg-body: #{theme.$body-color};
+  --bs-bg-body: #{$body-bg};
+  --bs-fg-body: #{$body-color};
 }
 
 body {

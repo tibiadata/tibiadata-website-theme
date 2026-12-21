@@ -8,7 +8,7 @@ list, and content pages; it does not require Bootstrap's JavaScript.
 
 - Hugo 0.171.0 or newer.
 - Node.js 20.19 or newer and npm.
-- Git.
+- Go 1.23 or newer and Git for Hugo Modules.
 
 The theme's lockfile pins Bootstrap, Dart Sass Embedded, PostCSS, its Bootstrap
 custom-property prefixer, and Autoprefixer. Hugo invokes those local tools
@@ -17,16 +17,14 @@ during the site build. Do not commit `node_modules`, generated CSS, or Hugo's
 
 ## Use in a Hugo site
 
-From the root of your site repository, add the theme as a submodule and pin it
-to a reviewed release or commit:
+From the root of your site repository, initialize the site as a Hugo module
+if it is not already one:
 
 ```sh
-git submodule add https://github.com/tibiadata/tibiadata-website-theme.git themes/tibiadata
-git -C themes/tibiadata checkout --detach RELEASE_OR_COMMIT
-git add .gitmodules themes/tibiadata
+hugo mod init example.org/my-site
 ```
 
-Replace `RELEASE_OR_COMMIT` with the version to pin.
+Replace `example.org/my-site` with your own module path.
 
 In the site's `hugo.yaml`, configure the theme and navigation:
 
@@ -34,8 +32,10 @@ In the site's `hugo.yaml`, configure the theme and navigation:
 baseURL: https://example.org/
 locale: en
 title: Example site
-theme: tibiadata
 copyright: Example site
+module:
+  imports:
+    - path: github.com/tibiadata/tibiadata-website-theme
 menus:
   main:
     - name: News
@@ -43,28 +43,64 @@ menus:
       weight: 1
 ```
 
-For a fresh checkout, including CI, initialize the pinned submodule and install
-its locked build dependencies before building (use the same commands in CI,
-after installing the requirements above):
+Pin a reviewed theme release or commit and generate the site's npm lockfile:
 
 ```sh
-git submodule update --init --recursive
-(cd themes/tibiadata && npm ci --include=dev)
-export PATH="$PWD/themes/tibiadata/bin:$PWD/themes/tibiadata/node_modules/.bin:$PATH"
+go get github.com/tibiadata/tibiadata-website-theme@RELEASE_OR_COMMIT
+hugo mod npm pack
+npm install --include=dev
+```
+
+Replace `RELEASE_OR_COMMIT` with the version to pin. Commit `go.mod`, `go.sum`,
+`package.json`, `package-lock.json`, and the generated `packages/hugoautogen`
+directory in the **site** repository. The Go files pin the theme, while the
+site's npm lockfile pins its complete Node dependency tree. If the site also
+declares Node dependencies, keep their versions compatible with the theme's
+declared versions; Hugo gives the site's dependencies precedence.
+
+For a fresh checkout, including CI, install from those lockfiles and build:
+
+```sh
+go mod download
+npm ci --include=dev
+chmod +x node_modules/sass-embedded/dist/bin/sass.js
+ln -sf ../sass-embedded/dist/bin/sass.js node_modules/.bin/sass
+export PATH="$PWD/node_modules/.bin:$PATH"
 hugo
 ```
 
-Use the same `PATH` when running `hugo server`. If the theme is installed under
-a different site-relative directory, set `params.tibiadata.themeDir` in
-`hugo.yaml` to that directory, and update the install and `PATH` commands
-accordingly. The theme's PostCSS configuration is used for its stylesheet.
-The theme's `bin` directory must come first: its Sass launcher selects the
-pinned embedded compiler even when npm installs a conflicting `sass` binary.
+The `chmod` and `ln` commands select the pinned embedded Dart Sass executable:
+some npm versions otherwise install an incompatible pure-JavaScript `sass`
+executable. Repeat them after `npm ci`; they change only `node_modules`. Use the same `PATH`
+when running `hugo server`. These commands use a POSIX shell.
+
+To update the theme, repeat `go get` with the new version, `hugo mod npm pack`,
+and `npm install`, then commit the updated lockfiles and generated npm
+workspace. The theme runs its own PostCSS configuration from its module assets,
+even when the site has a separate PostCSS configuration.
+
+### Develop the theme locally
+
+Temporarily replace the pinned module with a local checkout:
+
+```sh
+go mod edit -replace=github.com/tibiadata/tibiadata-website-theme=../tibiadata-website-theme
+hugo mod npm pack
+npm install --include=dev
+chmod +x node_modules/sass-embedded/dist/bin/sass.js
+ln -sf ../sass-embedded/dist/bin/sass.js node_modules/.bin/sass
+export PATH="$PWD/node_modules/.bin:$PATH"
+hugo server
+```
+
+Adjust the path for your checkout. Do not commit the local `replace` directive;
+remove it with `go mod edit -dropreplace=github.com/tibiadata/tibiadata-website-theme`
+and rerun `hugo mod npm pack` when finished.
 
 ## Branding
 
 To override the theme's defaults, add `assets/scss/_variables.scss` to the
-**site**, not the submodule. Define all three values:
+**site**, not the module cache. Define all three values:
 
 ```scss
 $primary: #123456;
@@ -128,11 +164,11 @@ configured locale.
 
 ## Theme development
 
-Run `bash tests/smoke.sh` to copy the theme into a separate temporary Hugo site,
-perform a fresh `npm ci`, and build in development and production modes. It
-checks custom and default branding, a non-default theme directory, and
-single-language and multilingual sites. The test does not modify a consuming
-site.
+Run `bash tests/smoke.sh` (requires `zip`) to package the current theme in a
+temporary local Go module proxy and build a separate consuming site from a
+fresh module cache and npm install. It also checks local module replacement,
+custom and default branding, and single-language and multilingual sites. The
+test does not modify a consuming site.
 
 ## General information
 
