@@ -10,7 +10,6 @@
   <link rel="icon" href="{{ "images/favicon-light.svg" | relURL }}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL }}">
   <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-  <script src="{{ "js/color-mode.js" | relURL }}"></script>
   {{ $sassOptions := dict "transpiler" "dartsass" "targetPath" "css/main.css" "includePaths" (slice "node_modules/bootstrap/scss") "silenceDependencyDeprecations" true }}
   {{ $sass := resources.Concat "scss/bundle.scss" (slice (resources.Get "scss/_variables.scss") (resources.Get "scss/main.scss")) }}
   {{ $styles := $sass | css.Sass $sassOptions | css.PostCSS (dict "config" "assets/tibiadata-postcss/postcss.config.cjs") }}

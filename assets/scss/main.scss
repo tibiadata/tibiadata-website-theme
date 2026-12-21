@@ -23,13 +23,9 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-bs-theme="light"]) {
+  :root {
     --site-social-icon-filter: invert(1);
   }
-}
-
-:root[data-bs-theme="dark"] {
-  --site-social-icon-filter: invert(1);
 }
 
 body {
@@ -70,37 +66,6 @@ main {
   gap: 0.25rem;
   font-size: 1.5rem;
   text-decoration: none;
-}
-
-.site-theme-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.5rem;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-}
-
-.site-theme-control[hidden] {
-  display: none;
-}
-
-.site-theme-control:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.site-theme-icon {
-  display: none;
-  filter: invert(1);
-}
-
-.site-theme-control[data-theme="light"] .site-theme-icon[data-theme="light"],
-.site-theme-control[data-theme="dark"] .site-theme-icon[data-theme="dark"] {
-  display: block;
 }
 
 .site-header a {
@@ -175,10 +140,6 @@ main {
 
   .site-navigation[hidden] {
     display: none;
-  }
-
-  .site-navigation:not([hidden]) + .site-theme-control {
-    margin-left: auto;
   }
 }
 
