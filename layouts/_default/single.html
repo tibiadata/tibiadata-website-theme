@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ with .Date }}<p class="fg-secondary"><time datetime="{{ .Format "2006-01-02" }}">{{ . | time.Format ":date_long" }}</time></p>{{ end }}
+    {{ .Content }}
+  </article>
+{{ end }}
