@@ -1,5 +1,53 @@
-<footer class="site-footer py-4">
-  <div class="container fg-secondary">
-    {{ with site.Copyright }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}
+{{ $footer := site.Params.footer }}
+{{ $hasColumns := or $footer.about $footer.image $footer.columns site.Menus.footer }}
+<footer class="site-footer mt-auto pt-4 border-top">
+  <div class="container container-xxl">
+    {{ if $hasColumns }}
+      <div class="row">
+        {{ with $footer.about }}
+          <div class="col-8 lg:col-4 xl:col-6 mb-3">
+            {{ with .title }}<h2 class="h5">{{ . }}</h2>{{ end }}
+            {{ with .text }}<div class="site-footer-muted">{{ . | markdownify }}</div>{{ end }}
+          </div>
+        {{ end }}
+        {{ with $footer.image }}
+          <div class="col-4 lg:col-2 xl:col-2 mb-3">
+            <img class="site-footer-image" src="{{ .src | relURL }}" alt="{{ .alt }}" width="100" height="100">
+          </div>
+        {{ end }}
+        {{ with site.Menus.footer }}
+          <div class="col-6 lg:col-3 xl:col-2 mb-3">
+            <h2 class="h5">{{ i18n "tibiadataFooterNavigation" | default "Links" }}</h2>
+            <ul class="site-footer-links">
+              {{ range . }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+            </ul>
+          </div>
+        {{ end }}
+        {{ range $footer.columns }}
+          <div class="col-6 lg:col-3 xl:col-2 mb-3">
+            {{ with .title }}<h2 class="h5">{{ . }}</h2>{{ end }}
+            <ul class="site-footer-links">
+              {{ range .links }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+            </ul>
+          </div>
+        {{ end }}
+      </div>
+    {{ end }}
+    <div class="site-footer-bottom{{ if $hasColumns }} pt-4 border-top{{ end }} pb-2">
+      <div class="site-footer-attribution">
+        <p class="site-footer-copyright">
+          {{- with $footer.copyright -}}
+            © {{ with .startYear }}{{ . }}–{{ end }}{{ now.Year }} {{ .holder | default site.Title }}
+            {{- with .creator }} · {{ i18n "tibiadataBuiltBy" | default "Built by" }} {{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}{{ end -}}
+          {{- else -}}
+            {{ with site.Copyright }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}
+          {{- end -}}
+        </p>
+        {{ with $footer.social }}
+          {{ partial "social-links.html" (dict "links" . "large" false) }}
+        {{ end }}
+      </div>
+      {{ with $footer.legal }}<p class="site-footer-legal">{{ . | markdownify }}</p>{{ end }}
+    </div>
   </div>
 </footer>

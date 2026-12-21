@@ -22,6 +22,13 @@
   <main id="main-content" class="container py-4 md:py-5">
     {{ block "main" . }}{{ end }}
   </main>
+  {{ if and .IsHome site.Params.socialSection.enabled site.Params.footer.social }}
+    <section class="site-social-follow container" aria-labelledby="social-follow-title">
+      <h2 id="social-follow-title">{{ site.Params.socialSection.title | default (i18n "tibiadataFollowSocial" | default "Follow us on social media") }}</h2>
+      {{ partial "social-links.html" (dict "links" site.Params.footer.social "large" true) }}
+    </section>
+  {{ end }}
   {{ partial "footer.html" . }}
+  <script src="{{ "js/navigation.js" | relURL }}" defer></script>
 </body>
 </html>

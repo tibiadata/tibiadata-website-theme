@@ -37,6 +37,7 @@ hugo mod npm pack
 npm install --include=dev --no-audit --no-fund
 test -s package-lock.json
 npm ci --include=dev --no-audit --no-fund
+test "$(node -p "require('./node_modules/bootstrap-icons/package.json').version")" = "1.11.1"
 chmod +x node_modules/sass-embedded/dist/bin/sass.js
 ln -sf ../sass-embedded/dist/bin/sass.js node_modules/.bin/sass
 export PATH="$PWD/node_modules/.bin:$PATH"
@@ -44,6 +45,10 @@ sass --embedded --version
 printf 'module.exports = { plugins: [] };\n' > postcss.config.cjs
 
 hugo --environment development
+for icon in github twitter-x facebook discord; do
+  cmp "node_modules/bootstrap-icons/icons/$icon.svg" "public/icons/social/$icon.svg"
+done
+cmp node_modules/bootstrap-icons/LICENSE public/licenses/bootstrap-icons.txt
 while IFS= read -r -d '' file; do
   cmp "$file" "public/${file#"$root/static/"}"
 done < <(find "$root/static" -type f -print0)
@@ -62,7 +67,7 @@ grep -q '\.container' "$css"
 grep -q '\.btn' "$css"
 grep -Fq -- '--bs-primary-bg: #123456' "$css"
 grep -Fq -- '--bs-bg-body: #f0eedd' "$css"
-grep -Fq -- 'background-color: var(--bs-primary-bg)' "$css"
+grep -Fq -- 'background-color: #212529' "$css"
 grep -Fq -- '.fs-xl {' "$css"
 grep -Fq -- '.md\:py-5 {' "$css"
 ! grep -Fq -- '--bs-bs-' "$css"
@@ -72,6 +77,28 @@ grep -q 'href="/subsite/news/"' public/index.html
 grep -q 'An example article' public/news/first-post/index.html
 grep -q '>Skip to content</a>' public/index.html
 grep -q 'aria-label="Main navigation"' public/index.html
+grep -q 'aria-controls="site-navigation"' public/index.html
+grep -q 'src="/subsite/js/navigation.js"' public/index.html
+grep -q 'src="/subsite/images/favicon-light-32x32.png"' public/index.html
+grep -q 'About this site' public/index.html
+grep -q 'src="/subsite/images/supported-fansite.png" alt="Tibia supported fansite icon" width="100" height="100"' public/index.html
+grep -q 'col-8 lg:col-4 xl:col-6' public/index.html
+grep -Fq -- '.xl\:col-6 {' "$css"
+grep -Fq -- '.lg\:col-4 {' "$css"
+grep -Fq -- 'color: var(--bs-secondary-fg)' "$css"
+grep -q 'href="/subsite/news/">Footer news</a>' public/index.html
+grep -q 'href="https://example.org/docs/">Documentation</a>' public/index.html
+grep -q 'src="/subsite/icons/social/github.svg"' public/index.html
+grep -q '<span class="visually-hidden">GitHub</span>' public/index.html
+grep -q 'href="https://example.org/social/" title="Other"' public/index.html
+grep -q '<h2 id="social-follow-title">Follow us on social media</h2>' public/index.html
+grep -q 'width="64" height="64" alt=""' public/index.html
+! grep -q 'id="social-follow-title"' public/news/first-post/index.html
+grep -q 'Example legal notice' public/index.html
+grep -q '<p class="site-footer-legal">' public/index.html
+grep -q "© 2016–$(date +%Y) Example site · Built by <a href=\"https://example.org/author/\">Example author</a>" public/index.html
+grep -q 'href="https://example.org/terms/">Terms of Use</a>' public/index.html
+grep -q 'href="https://example.org/privacy/">Privacy Policy</a>' public/index.html
 ! grep -q 'aria-label="Languages"' public/index.html
 grep -q 'January 2, 2026' public/news/first-post/index.html
 
@@ -80,13 +107,24 @@ grep -q 'integrity="sha256-' public/index.html
 grep -Eq 'href="/subsite/css/main\.min\.[[:xdigit:]]+\.css"' public/index.html
 find public/css -name 'main.min.*.css' -type f | grep -q .
 
+sed '/  socialSection:/d; /    enabled: true/d' hugo.yaml > hugo.yaml.new
+mv hugo.yaml.new hugo.yaml
+hugo --environment development
+! grep -q 'id="social-follow-title"' public/index.html
+grep -q '<span class="visually-hidden">GitHub</span>' public/index.html
+
 cp -R "$root/tests/multilingual/." "$PWD/"
 hugo --environment development
 grep -q '<html lang="de-DE" dir="ltr">' public/de/news/erster-beitrag/index.html
 grep -q '>Zum Inhalt springen</a>' public/de/news/erster-beitrag/index.html
 grep -q 'aria-label="Seitennavigation"' public/de/news/erster-beitrag/index.html
 grep -q 'aria-label="Sprachen"' public/de/news/erster-beitrag/index.html
-grep -q 'href="/subsite/de/">Example TibiaData</a>' public/de/news/erster-beitrag/index.html
+grep -q '>Navigation umschalten</span>' public/de/news/erster-beitrag/index.html
+grep -q "© 2016–$(date +%Y) Beispiel · Erstellt von <a href=\"https://example.org/author/\">Autor</a>" public/de/news/erster-beitrag/index.html
+grep -q 'Rechtliche Hinweise von <a href="https://example.org/">Beispiel</a>.' public/de/news/erster-beitrag/index.html
+grep -q 'href="https://example.org/de/privacy/">Datenschutz</a>' public/de/news/erster-beitrag/index.html
+grep -q 'href="/subsite/de/"' public/de/news/erster-beitrag/index.html
+grep -q '<span>Example TibiaData</span>' public/de/news/erster-beitrag/index.html
 grep -q 'href="/subsite/de/news/">Nachrichten</a>' public/de/news/erster-beitrag/index.html
 grep -q 'href="/subsite/de/news/erster-beitrag/" hreflang="de-DE" lang="de-DE">Deutsch</a>' public/news/first-post/index.html
 grep -q 'href="/subsite/news/first-post/" hreflang="en-US" lang="en-US">English</a>' public/de/news/erster-beitrag/index.html

@@ -1,23 +1,32 @@
-<header class="site-header py-3">
-  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
-    <a class="fs-xl fw-semibold text-decoration-none" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-    {{ with site.Menus.main }}
-      <nav aria-label="{{ i18n "tibiadataMainNavigation" | default "Main navigation" }}">
-        <ul class="site-nav">
-          {{ range . }}
-            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-          {{ end }}
-        </ul>
-      </nav>
+<header class="site-header">
+  <nav class="site-navbar container container-xxl" aria-label="{{ i18n "tibiadataMainNavigation" | default "Main navigation" }}">
+    <a class="site-brand" href="{{ site.Home.RelPermalink }}">
+      <img src="{{ "images/favicon-light-32x32.png" | relURL }}" alt="" width="32" height="32">
+      <span>{{ site.Title }}</span>
+    </a>
+    {{ if or site.Menus.main .Translations }}
+      <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>
+        <span class="site-nav-toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ i18n "tibiadataToggleNavigation" | default "Toggle navigation" }}</span>
+      </button>
+      <div class="site-navigation" id="site-navigation">
+        {{ with site.Menus.main }}
+          <ul class="site-nav">
+            {{ range . }}
+              <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ with .Translations }}
+          <div role="navigation" aria-label="{{ i18n "tibiadataLanguageNavigation" | default "Languages" }}">
+            <ul class="site-nav">
+              {{ range . }}
+                <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label | default .Language.Name }}</a></li>
+              {{ end }}
+            </ul>
+          </div>
+        {{ end }}
+      </div>
     {{ end }}
-    {{ with .Translations }}
-      <nav aria-label="{{ i18n "tibiadataLanguageNavigation" | default "Languages" }}">
-        <ul class="site-nav">
-          {{ range . }}
-            <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label | default .Language.Name }}</a></li>
-          {{ end }}
-        </ul>
-      </nav>
-    {{ end }}
-  </div>
+  </nav>
 </header>

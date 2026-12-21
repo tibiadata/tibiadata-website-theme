@@ -2,7 +2,8 @@
 
 An initial shared Hugo theme for TibiaData websites, with Bootstrap
 6.0.0-alpha.2 and site-specific Sass branding. The theme renders home, section
-list, and content pages; it does not require Bootstrap's JavaScript.
+list, and content pages. Its responsive navigation uses a small standalone
+script, not Bootstrap's JavaScript; navigation remains visible without scripts.
 
 ## Requirements
 
@@ -111,8 +112,8 @@ $body-color: #222222;
 ```
 
 These variables configure Bootstrap's primary theme tokens and the page
-colors at build time. Choose colors with sufficient contrast, especially for
-white text on the primary header. The initial theme uses a light color scheme.
+colors at build time. The navbar uses a dark background with white text, as on
+the API documentation site. The initial theme uses a light color scheme.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
 
@@ -121,6 +122,70 @@ manifest. A site can replace any file by placing its own at the same path under
 its `static/` directory. The supplied manifest references Android icons at the
 domain root; a site hosted under a subpath should override `static/site.webmanifest`
 with icon URLs appropriate for its deployment.
+
+## Footer
+
+The footer shows the site's `copyright` (or site title) by default. Optional
+content is site-specific and can be configured in `hugo.yaml`:
+
+```yaml
+params:
+  footer:
+    about:
+      title: About this site
+      text: "Information about the site, with [optional links](https://example.org/)."
+    image:
+      src: images/supported-fansite.png
+      alt: Tibia supported fansite icon
+    columns:
+      - title: Resources
+        links:
+          - name: Documentation
+            url: https://example.org/docs/
+          - name: Privacy policy
+            url: https://example.org/privacy/
+    social:
+      - name: GitHub
+        url: https://github.com/tibiadata
+        icon: github
+    copyright:
+      startYear: 2016
+      holder: Example site
+      creator:
+        name: Example author
+        url: https://example.org/author/
+    legal: "A legal notice, with [optional links](https://example.org/)."
+menus:
+  footer:
+    - name: News
+      pageRef: /news
+```
+
+Omit any section that does not apply. Footer menu items use Hugo's normal menu
+resolution, including language-aware `pageRef` links. Configure footer
+parameters per language when their content differs; override the footer partial
+for more extensive changes. Image paths are relative to the site's base URL;
+the shared supported-fansite badge is available as shown above.
+Social links support `icon: github`, `twitter-x`, `facebook`, and `discord`
+using the pinned `bootstrap-icons` npm package; omit `icon` for a text link.
+Hugo publishes the selected icons and their MIT license from the consuming
+site's installed package, without a CDN.
+When `params.footer.copyright` is configured, it displays the start year,
+current year generated at build time, holder, and optional linked creator.
+Omit `startYear` for the current year only. Footer columns and legal text can
+be localized per language. The copyright year changes on the next site build.
+
+To display these same social links above the footer on the home page, opt in:
+
+```yaml
+params:
+  socialSection:
+    enabled: true
+    # Optional: title: Follow us on social media
+```
+
+The section is hidden if disabled or if no footer social links are configured.
+Its default heading is translated through `tibiadataFollowSocial`.
 
 ## Languages
 
@@ -133,6 +198,10 @@ override theme translations. For example:
 tibiadataSkipToContent: Zum Inhalt springen
 tibiadataMainNavigation: Hauptnavigation
 tibiadataLanguageNavigation: Sprachen
+tibiadataToggleNavigation: Navigation umschalten
+tibiadataFooterNavigation: Links
+tibiadataFollowSocial: Folge uns in den sozialen Medien
+tibiadataBuiltBy: Erstellt von
 ```
 
 For missing strings Hugo first falls back to the site's default language;
@@ -176,7 +245,8 @@ Run `bash tests/smoke.sh` (requires `zip`) to package the current theme in a
 temporary local Go module proxy and build a separate consuming site from a
 fresh module cache and npm install. It also checks local module replacement,
 custom and default branding, and single-language and multilingual sites. The
-test does not modify a consuming site.
+test does not modify a consuming site. Run `node --test tests/navigation.test.cjs`
+to check the responsive navigation's state changes.
 
 ## General information
 
@@ -186,3 +256,4 @@ Tibia is a registered trademark of [CipSoft GmbH](https://www.cipsoft.com/en/). 
 
 - Authors: [Tobias Lindberg](https://github.com/tobiasehlert) – [List of contributors](https://github.com/TibiaData/tibiadata-website-theme/graphs/contributors)
 - Distributed under [MIT License](LICENSE)
+- Social icons from [Bootstrap Icons](https://icons.getbootstrap.com/), MIT licensed; the build publishes their license at `licenses/bootstrap-icons.txt`.
