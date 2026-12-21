@@ -112,9 +112,8 @@ $body-color: #222222;
 ```
 
 These variables configure Bootstrap's primary theme tokens and the page
-colors in both color modes. The color-theme selector follows the visitor's
-system preference by default and lets them choose light or dark mode; their
-choice is saved in browser storage. The navbar uses a dark background with
+colors in both color modes. The theme follows the visitor's system preference;
+shared link colors and social icons adapt automatically. The navbar uses a dark background with
 white text, as on the API documentation site.
 For more extensive changes, a site can override the theme's
 `assets/scss/main.scss` or Hugo templates.
@@ -201,10 +200,6 @@ tibiadataSkipToContent: Zum Inhalt springen
 tibiadataMainNavigation: Hauptnavigation
 tibiadataLanguageNavigation: Sprachen
 tibiadataToggleNavigation: Navigation umschalten
-tibiadataColorTheme: Farbschema
-tibiadataColorThemeAuto: System
-tibiadataColorThemeLight: Hell
-tibiadataColorThemeDark: Dunkel
 tibiadataFooterNavigation: Links
 tibiadataFollowSocial: Folge uns in den sozialen Medien
 tibiadataBuiltBy: Erstellt von
@@ -252,8 +247,7 @@ temporary local Go module proxy and build a separate consuming site from a
 fresh module cache and npm install. It also checks local module replacement,
 custom and default branding, and single-language and multilingual sites. The
 test does not modify a consuming site. Run `node --test tests/navigation.test.cjs`
-and `node --test tests/color-mode.test.cjs` to check navigation and color-mode
-behavior.
+to check navigation behavior.
 
 ## General information
 

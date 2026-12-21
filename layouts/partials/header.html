@@ -4,14 +4,6 @@
       <img src="{{ "images/favicon-light-32x32.png" | relURL }}" alt="" width="32" height="32">
       <span>{{ site.Title }}</span>
     </a>
-    <div class="site-theme-control" id="site-theme-control" hidden>
-      <label for="site-theme">{{ i18n "tibiadataColorTheme" | default "Color theme" }}</label>
-      <select class="site-theme-select" id="site-theme">
-        <option value="auto">{{ i18n "tibiadataColorThemeAuto" | default "System" }}</option>
-        <option value="light">{{ i18n "tibiadataColorThemeLight" | default "Light" }}</option>
-        <option value="dark">{{ i18n "tibiadataColorThemeDark" | default "Dark" }}</option>
-      </select>
-    </div>
     {{ if or site.Menus.main .Translations }}
       <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>
         <span class="site-nav-toggle-icon" aria-hidden="true"></span>
