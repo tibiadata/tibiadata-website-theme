@@ -7,12 +7,13 @@ trap 'rm -rf "$tmp"' EXIT
 
 cp -R "$root/tests/site/." "$tmp/"
 mkdir -p "$tmp/themes/tibiadata"
-cp -R "$root/assets" "$root/layouts" "$root/i18n" "$root/hugo.yaml" "$root/theme.yaml" \
+cp -R "$root/assets" "$root/bin" "$root/layouts" "$root/i18n" "$root/hugo.yaml" "$root/theme.yaml" \
   "$root/package.json" "$root/package-lock.json" "$root/postcss.config.cjs" \
   "$tmp/themes/tibiadata/"
 
 (cd "$tmp/themes/tibiadata" && npm ci --include=dev --ignore-scripts --no-audit --no-fund)
-export PATH="$tmp/themes/tibiadata/node_modules/.bin:$PATH"
+export PATH="$tmp/themes/tibiadata/bin:$tmp/themes/tibiadata/node_modules/.bin:$PATH"
+sass --embedded --version
 
 cd "$tmp"
 hugo --environment development
@@ -46,7 +47,7 @@ cp -R "$root/tests/multilingual/." "$tmp/multilingual/"
 cp -R "$tmp/themes/tibiadata" "$tmp/multilingual/themes/"
 (
   cd "$tmp/multilingual"
-  export PATH="$PWD/themes/tibiadata/node_modules/.bin:$PATH"
+  export PATH="$PWD/themes/tibiadata/bin:$PWD/themes/tibiadata/node_modules/.bin:$PATH"
   hugo --environment development
   grep -q '<html lang="de-DE" dir="ltr">' public/de/news/erster-beitrag/index.html
   grep -q '>Zum Inhalt springen</a>' public/de/news/erster-beitrag/index.html
@@ -68,7 +69,7 @@ mv themes/tibiadata themes/branded
 sed 's/theme: tibiadata/theme: branded/' hugo.yaml > hugo.yaml.new
 mv hugo.yaml.new hugo.yaml
 printf '\nparams:\n  tibiadata:\n    themeDir: themes/branded\n' >> hugo.yaml
-export PATH="$tmp/themes/branded/node_modules/.bin:$PATH"
+export PATH="$tmp/themes/branded/bin:$tmp/themes/branded/node_modules/.bin:$PATH"
 hugo --environment development
 grep -Fq -- '--bs-primary-bg: #285d78' "$css"
 

@@ -50,7 +50,7 @@ after installing the requirements above):
 ```sh
 git submodule update --init --recursive
 (cd themes/tibiadata && npm ci --include=dev)
-export PATH="$PWD/themes/tibiadata/node_modules/.bin:$PATH"
+export PATH="$PWD/themes/tibiadata/bin:$PWD/themes/tibiadata/node_modules/.bin:$PATH"
 hugo
 ```
 
@@ -58,6 +58,8 @@ Use the same `PATH` when running `hugo server`. If the theme is installed under
 a different site-relative directory, set `params.tibiadata.themeDir` in
 `hugo.yaml` to that directory, and update the install and `PATH` commands
 accordingly. The theme's PostCSS configuration is used for its stylesheet.
+The theme's `bin` directory must come first: its Sass launcher selects the
+pinned embedded compiler even when npm installs a conflicting `sass` binary.
 
 ## Branding
 
