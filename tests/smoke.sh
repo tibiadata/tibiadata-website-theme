@@ -70,6 +70,7 @@ grep -Fq -- '--bs-bg-body: light-dark(#f0eedd, color-mix(in srgb, #f0eedd 10%, b
 grep -Fq -- '--bs-fg-body: light-dark(#222222, color-mix(in srgb, #222222 10%, white))' "$css"
 grep -Fq -- 'color-scheme: light dark' "$css"
 ! grep -Fq -- 'color-scheme: light;' "$css"
+grep -Fq '<script src="/subsite/js/color-mode.js"></script>' public/index.html
 grep -Fq -- 'background-color: #212529' "$css"
 grep -Fq -- '.fs-xl {' "$css"
 grep -Fq -- '.md\:py-5 {' "$css"
@@ -121,6 +122,8 @@ hugo --environment development
 grep -q '<html lang="de-DE" dir="ltr">' public/de/news/erster-beitrag/index.html
 grep -q '>Zum Inhalt springen</a>' public/de/news/erster-beitrag/index.html
 grep -q 'aria-label="Seitennavigation"' public/de/news/erster-beitrag/index.html
+grep -q '<label for="site-theme">Farbschema</label>' public/de/news/erster-beitrag/index.html
+grep -q '<option value="dark">Dunkel</option>' public/de/news/erster-beitrag/index.html
 grep -q 'aria-label="Sprachen"' public/de/news/erster-beitrag/index.html
 grep -q '>Navigation umschalten</span>' public/de/news/erster-beitrag/index.html
 grep -q "© 2016–$(date +%Y) Beispiel · Erstellt von <a href=\"https://example.org/author/\">Autor</a>" public/de/news/erster-beitrag/index.html
@@ -153,6 +156,8 @@ printf '\ndefaultContentLanguage: fr\n' >> hugo.yaml
 hugo --environment development
 grep -q '<html lang="fr">' public/index.html
 grep -q '>Skip to content</a>' public/index.html
+grep -q '<label for="site-theme">Color theme</label>' public/index.html
+grep -q '<option value="dark">Dark</option>' public/index.html
 grep -q 'aria-label="Main navigation"' public/index.html
 ! grep -q 'aria-label="Languages"' public/index.html
 printf 'Theme module smoke test passed.\n'
