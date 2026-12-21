@@ -19,6 +19,20 @@ languages:
     label: Deutsch
     locale: de-DE
     weight: 2
+    params:
+      footer:
+        copyright:
+          startYear: 2016
+          holder: Beispiel
+          creator:
+            name: Autor
+            url: https://example.org/author/
+        legal: "Rechtliche Hinweise von [Beispiel](https://example.org/)."
+        columns:
+          - title: Ressourcen
+            links:
+              - name: Datenschutz
+                url: https://example.org/de/privacy/
     menus:
       main:
         - name: Nachrichten

@@ -1,0 +1,21 @@
+{{ $hasIcons := false }}
+<ul class="{{ if .large }}site-social-follow-links{{ else }}site-footer-social{{ end }}">
+  {{ range .links }}
+    <li>
+      <a href="{{ .url }}" title="{{ .name }}">
+        {{ if in (slice "github" "twitter-x" "facebook" "discord") .icon }}
+          {{ $hasIcons = true }}
+          {{ $icon := resources.FromString (printf "icons/social/%s.svg" .icon) (readFile (printf "node_modules/bootstrap-icons/icons/%s.svg" .icon)) }}
+          <img src="{{ $icon.RelPermalink }}" width="{{ if $.large }}64{{ else }}16{{ end }}" height="{{ if $.large }}64{{ else }}16{{ end }}" alt="">
+          <span class="visually-hidden">{{ .name }}</span>
+        {{ else }}
+          {{ .name }}
+        {{ end }}
+      </a>
+    </li>
+  {{ end }}
+</ul>
+{{ if $hasIcons }}
+  {{ $license := resources.FromString "licenses/bootstrap-icons.txt" (readFile "node_modules/bootstrap-icons/LICENSE") }}
+  <!-- Bootstrap Icons license: {{ $license.RelPermalink }} -->
+{{ end }}

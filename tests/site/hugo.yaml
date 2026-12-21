@@ -5,9 +5,53 @@ module:
   imports:
     - path: github.com/tibiadata/tibiadata-website-theme
 copyright: Example copyright
+params:
+  socialSection:
+    enabled: true
+  footer:
+    about:
+      title: About this site
+      text: A shared theme for [example sites](https://example.org/).
+    image:
+      src: images/supported-fansite.png
+      alt: Tibia supported fansite icon
+    columns:
+      - title: Resources
+        links:
+          - name: Documentation
+            url: https://example.org/docs/
+          - name: Terms of Use
+            url: https://example.org/terms/
+          - name: Privacy Policy
+            url: https://example.org/privacy/
+    social:
+      - name: GitHub
+        url: https://github.com/tibiadata
+        icon: github
+      - name: X
+        url: https://example.org/x/
+        icon: twitter-x
+      - name: Facebook
+        url: https://example.org/facebook/
+        icon: facebook
+      - name: Discord
+        url: https://example.org/discord/
+        icon: discord
+      - name: Other
+        url: https://example.org/social/
+    copyright:
+      startYear: 2016
+      holder: Example site
+      creator:
+        name: Example author
+        url: https://example.org/author/
+    legal: Example legal notice.
 
 menus:
   main:
     - name: News
       pageRef: /news
       weight: 1
+  footer:
+    - name: Footer news
+      pageRef: /news
