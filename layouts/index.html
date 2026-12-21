@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ with .Pages }}
+    <ul class="list-unstyled">
+      {{ range . }}
+        <li class="mb-3"><a class="fs-lg" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Summary }}<div>{{ . }}</div>{{ end }}</li>
+      {{ end }}
+    </ul>
+  {{ end }}
+{{ end }}

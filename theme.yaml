@@ -1,0 +1,19 @@
+name: TibiaData
+license: MIT
+licenselink: https://github.com/tibiadata/tibiadata-website-theme/blob/main/LICENSE
+description: A shared Hugo theme for TibiaData websites.
+homepage: https://github.com/tibiadata/tibiadata-website-theme
+tags:
+  - blog
+  - responsive
+  - simple
+  - light
+features:
+  - configurable styling
+  - multilingual
+  - navigation
+  - single-column
+min_version: 0.171.0
+author:
+  name: TibiaData
+  homepage: https://tibidata.com

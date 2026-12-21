@@ -1,0 +1,23 @@
+baseURL: https://example.org/subsite/
+title: Example TibiaData
+theme: tibiadata
+defaultContentLanguage: en
+
+languages:
+  en:
+    label: English
+    locale: en-US
+    weight: 1
+    menus:
+      main:
+        - name: News
+          pageRef: /news
+  de:
+    direction: ltr
+    label: Deutsch
+    locale: de-DE
+    weight: 2
+    menus:
+      main:
+        - name: Nachrichten
+          pageRef: /news

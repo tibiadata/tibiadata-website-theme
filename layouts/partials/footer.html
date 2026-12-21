@@ -1,0 +1,5 @@
+<footer class="site-footer py-4">
+  <div class="container fg-secondary">
+    {{ with site.Copyright }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}
+  </div>
+</footer>

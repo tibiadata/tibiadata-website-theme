@@ -1,0 +1,11 @@
+baseURL: https://example.org/subsite/
+locale: en
+title: Example TibiaData
+theme: tibiadata
+copyright: Example copyright
+
+menus:
+  main:
+    - name: News
+      pageRef: /news
+      weight: 1

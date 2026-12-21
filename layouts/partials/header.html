@@ -1,0 +1,23 @@
+<header class="site-header py-3">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <a class="fs-xl fw-semibold text-decoration-none" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    {{ with site.Menus.main }}
+      <nav aria-label="{{ i18n "tibiadataMainNavigation" | default "Main navigation" }}">
+        <ul class="site-nav">
+          {{ range . }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    {{ end }}
+    {{ with .Translations }}
+      <nav aria-label="{{ i18n "tibiadataLanguageNavigation" | default "Languages" }}">
+        <ul class="site-nav">
+          {{ range . }}
+            <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label | default .Language.Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    {{ end }}
+  </div>
+</header>
