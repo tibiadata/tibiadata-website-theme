@@ -37,7 +37,12 @@ hugo mod npm pack
 npm install --include=dev --no-audit --no-fund
 test -s package-lock.json
 npm ci --include=dev --no-audit --no-fund
-test "$(node -p "require('./node_modules/bootstrap-icons/package.json').version")" = "1.11.1"
+node -e '
+  const assert = require("node:assert/strict");
+  const theme = require(process.argv[1]);
+  const installed = require("./node_modules/bootstrap-icons/package.json");
+  assert.equal(installed.version, theme.devDependencies["bootstrap-icons"]);
+' "$module_tree/package.json"
 chmod +x node_modules/sass-embedded/dist/bin/sass.js
 ln -sf ../sass-embedded/dist/bin/sass.js node_modules/.bin/sass
 export PATH="$PWD/node_modules/.bin:$PATH"
